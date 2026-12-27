@@ -1,0 +1,57 @@
+.header { position: fixed; inset: 0 0 auto; z-index: 50; height: var(--head); display: flex; align-items: center; gap: 24px; padding: 0 var(--pad); transition: transform .45s var(--ease), background-color .25s; }
+.header[data-solid="true"] { background: var(--page); }
+.header[data-home="true"][data-solid="true"] { background: var(--accent); }
+.header[data-hidden="true"]:not(:focus-within) { transform: translateY(-100%); }
+.wordmark { display: grid; font-size: 30px; font-weight: 700; line-height: 40px; height: 40px; overflow: hidden; letter-spacing: -.02em; font-stretch: 115%; }
+.wordmark span { grid-area: 1/1; transition: transform .45s var(--ease); }
+.wordmark span + span { transform: translateY(110%); }
+.wordmark:hover span { transform: translateY(-110%); }
+.wordmark:hover span + span { transform: none; }
+.nav { display: flex; gap: 4px; margin-left: 24px; }
+.nav a { padding: 10px 14px 6px; border-radius: 8px; font-weight: 500; transition: background-color .18s; }
+.nav a:hover { background: rgb(18 32 26 / .09); }
+.header-actions { margin-left: auto; display: flex; align-items: center; gap: 4px; }
+.dot { position: absolute; right: 9px; top: 9px; width: 9px; height: 9px; border-radius: 50%; background: var(--red); border: 2px solid var(--page); }
+.bag-btn { display: flex; align-items: center; gap: 8px; height: 44px; padding: 0 14px; margin-left: 4px; border-radius: 10px; background: var(--ink); color: #fff; transition: background-color .18s; }
+.bag-btn:hover { background: #24382f; }
+.bag-count { display: inline-grid; min-width: 12px; height: 24px; overflow: hidden; font-variant-numeric: tabular-nums; }
+.bag-count b { font-weight: 600; line-height: 27px; }
+.only-small { display: none; }
+
+.sheet { position: fixed; border: 0; padding: 0; max-width: none; max-height: none; background: var(--white); color: inherit; opacity: 1; overflow: hidden; transition: transform .45s var(--ease), overlay .45s allow-discrete, display .45s allow-discrete; }
+.sheet::backdrop { background: rgb(18 32 26 / .5); opacity: 0; transition: opacity .35s, overlay .45s allow-discrete, display .45s allow-discrete; }
+.sheet[open]::backdrop { opacity: 1; }
+.sheet-right, .sheet-left { width: min(460px, 100vw); height: 100dvh; }
+.sheet-right { inset: 0 0 0 auto; transform: translateX(100%); }
+.sheet-left { inset: 0 auto 0 0; transform: translateX(-100%); background: var(--accent); }
+.sheet-top { inset: 0 0 auto; width: 100%; max-height: 100dvh; transform: translateY(-100%); overflow-y: auto; }
+.sheet[open] { transform: none; }
+@starting-style {
+  .sheet-right[open] { transform: translateX(100%); }
+  .sheet-left[open] { transform: translateX(-100%); }
+  .sheet-top[open] { transform: translateY(-100%); }
+  .sheet[open]::backdrop { opacity: 0; }
+}
+.sheet-inner { height: 100%; display: flex; flex-direction: column; }
+.sheet-head { display: flex; align-items: center; justify-content: space-between; padding: 16px 16px 12px 24px; }
+.sheet-head h2 { font-size: 26px; padding-top: 6px; }
+.menu-links { display: grid; padding: 24px; gap: 4px; }
+.menu-links a { font-size: 44px; font-weight: 600; line-height: 1.25; letter-spacing: -.02em; animation: rise .55s var(--ease) calc(var(--i) * 45ms + 100ms) both; }
+@keyframes rise { from { opacity: 0; transform: translateY(24px); } }
+
+.footer { background: var(--ink); color: #eef2ef; padding: clamp(64px, 8vw, 112px) var(--pad) 24px; overflow: hidden; }
+.footer-top { display: flex; justify-content: space-between; gap: 48px; flex-wrap: wrap; }
+.footer-line { font-size: clamp(24px, 2.6vw, 36px); line-height: 1.2; max-width: 16em; }
+.footer-cols { display: flex; gap: clamp(40px, 7vw, 96px); }
+.footer nav { display: grid; gap: 4px; align-content: start; }
+.footer nav h2 { font-size: 17px; margin-bottom: 8px; color: var(--accent); }
+.footer nav a { padding: 4px 0; color: #c5d0ca; transition: color .18s; }
+.footer nav a:hover { color: #fff; }
+.footer-mark { color: var(--accent); font-size: 33vw; font-weight: 700; line-height: .86; letter-spacing: -.03em; margin: 56px 0 0 -.05em; white-space: nowrap; }
+.footer-legal { margin-top: 24px; color: #9aaaa2; font-size: 15px; }
+
+@media (max-width: 960px) {
+  .nav { display: none; }
+  .only-small { display: grid; margin-left: -12px; }
+  .header { gap: 8px; --head: 64px; }
+}

@@ -1,0 +1,10 @@
+node_modules
+.next
+.env
+.env.local
+.vercel
+*.tsbuildinfo
+next-env.d.ts
+
+# Shop database on this computer: products, orders and uploaded photos
+/data
